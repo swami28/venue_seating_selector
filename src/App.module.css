@@ -1,0 +1,238 @@
+/* ── App shell ── */
+.app {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 50%, #f0fdf4 100%);
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", sans-serif;
+}
+
+/* ── Top Bar ── */
+.topBar {
+  background: rgba(15, 23, 42, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+}
+
+.topBarInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logoIcon {
+  font-size: 26px;
+}
+
+.logoText {
+  font-size: 20px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #a855f7, #3b82f6, #22c55e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.eventInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eventName {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.2px;
+}
+
+.eventMeta {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.cartBubble {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 40px;
+  padding: 8px 16px;
+  cursor: default;
+}
+
+.cartIcon {
+  font-size: 17px;
+}
+
+.cartCount {
+  font-size: 13px;
+  font-weight: 800;
+  color: #f8fafc;
+  background: #3b82f6;
+  border-radius: 20px;
+  padding: 0 7px;
+  min-width: 22px;
+  text-align: center;
+  line-height: 22px;
+  height: 22px;
+}
+
+.cartTotal {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+/* ── Main layout ── */
+.main {
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 28px 20px;
+  display: grid;
+  grid-template-columns: 320px 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 84px; /* below top bar */
+}
+
+.centerCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rightCol {
+  position: sticky;
+  top: 84px;
+}
+
+/* ── Stats bar ── */
+.statsBar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid #f1f5f9;
+}
+
+.statItem {
+  flex: 1;
+  text-align: center;
+}
+
+.statValue {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.statLabel {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.statDivider {
+  width: 1px;
+  height: 40px;
+  background: #e2e8f0;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #94a3b8;
+  border-top: 1px solid #e2e8f0;
+  background: #fff;
+  margin-top: auto;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .main {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .leftCol {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .centerCol {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .rightCol {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .leftCol,
+  .centerCol,
+  .rightCol {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+  }
+
+  .topBarInner {
+    padding: 0 14px;
+    gap: 12px;
+  }
+
+  .eventInfo {
+    display: none;
+  }
+
+  .logoText {
+    font-size: 17px;
+  }
+}
